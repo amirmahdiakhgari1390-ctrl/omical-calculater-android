@@ -4,8 +4,8 @@
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:icon="@drawable/ic_launcher_vector"
+        android:roundIcon="@drawable/ic_launcher_vector"
         android:allowBackup="true"
         android:label="OmniCalc Ultra"
         android:supportsRtl="true"
@@ -16,7 +16,7 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android:intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
     </application>
