@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_scientific"
+            android:icon="@android:drawable/ic_menu_edit"
+            android:title="ماشین حساب مهندسی و جبر" />
+        <item
+            android:id="@+id/nav_geometry"
+            android:icon="@android:drawable/ic_menu_crop"
+            android:title="هندسه هوشمند (دو و سه‌بعدی)" />
+        <item
+            android:id="@+id/nav_civil"
+            android:icon="@android:drawable/ic_menu_compass"
+            android:title="مهندسی عمران و نقشه‌کشی" />
+        <item
+            android:id="@+id/nav_converter"
+            android:icon="@android:drawable/ic_menu_sort_by_size"
+            android:title="تبدیل واحدها (SI و IEC)" />
+        <item
+            android:id="@+id/nav_programmer"
+            android:icon="@android:drawable/ic_menu_manage"
+            android:title="مبنای برنامه‌نویسی" />
+        <item
+            android:id="@+id/nav_history"
+            android:icon="@android:drawable/ic_menu_recent_history"
+            android:title="تاریخچه و منتخب‌ها" />
+        <item
+            android:id="@+id/nav_settings"
+            android:icon="@android:drawable/ic_menu_preferences"
+            android:title="تنظیمات و پوسته‌ها" />
+        <item
+            android:id="@+id/nav_about"
+            android:icon="@android:drawable/ic_menu_info_details"
+            android:title="درباره ما" />
+    </group>
+</menu>
