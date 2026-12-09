@@ -7,14 +7,24 @@ import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
-import android.widget.*
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.GridLayout
+import android.widget.ListView
+import android.widget.SeekBar
+import android.widget.Spinner
+import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
@@ -33,7 +43,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var angleBtn: Button
     private lateinit var langBtn: Button
 
-    // Containers for the 7 Hamburger Menu Sections
+    // Containers for the Hamburger Menu Sections
     private lateinit var sectionScientific: View
     private lateinit var sectionGeometry: View
     private lateinit var sectionCivil: View
@@ -55,7 +65,7 @@ class MainActivity : AppCompatActivity() {
     private val historyList = mutableListOf<HistRecord>()
 
     private lateinit var geomView: InteractiveGeometryView
-    private val animHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val animHandler = Handler(Looper.getMainLooper())
     private val animRunnable = object : Runnable {
         override fun run() {
             if (autoRotate3D && ::geomView.isInitialized && sectionGeometry.visibility == View.VISIBLE) {
@@ -133,7 +143,8 @@ class MainActivity : AppCompatActivity() {
                 val obj = arr.getJSONObject(i)
                 historyList.add(HistRecord(obj.getString("text"), obj.optBoolean("fav", false)))
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+        }
     }
 
     private fun savePersistentData() {
@@ -173,7 +184,8 @@ class MainActivity : AppCompatActivity() {
                 @Suppress("DEPRECATION")
                 v?.vibrate(18)
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+        }
     }
 
     private fun copyText(txt: String) {
@@ -288,8 +300,15 @@ class MainActivity : AppCompatActivity() {
                     setOnClickListener {
                         vibrateClick()
                         when (label) {
-                            "C" -> { currentExpr = ""; exprTv.text = ""; resTv.text = "0" }
-                            "⌫" -> { currentExpr = currentExpr.dropLast(1); exprTv.text = currentExpr }
+                            "C" -> {
+                                currentExpr = ""
+                                exprTv.text = ""
+                                resTv.text = "0"
+                            }
+                            "⌫" -> {
+                                currentExpr = currentExpr.dropLast(1)
+                                exprTv.text = currentExpr
+                            }
                             "=" -> {
                                 try {
                                     val ans = sciEngine.evaluate(currentExpr, lang)
@@ -303,25 +322,68 @@ class MainActivity : AppCompatActivity() {
                                 }
                             }
                             "sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh", "ln", "log" -> {
-                                currentExpr += "$label("; exprTv.text = currentExpr
+                                currentExpr += "$label("
+                                exprTv.text = currentExpr
                             }
-                            "√" -> { currentExpr += "sqrt("; exprTv.text = currentExpr }
-                            "∛" -> { currentExpr += "cbrt("; exprTv.text = currentExpr }
-                            "x^y" -> { currentExpr += "^"; exprTv.text = currentExpr }
-                            "x²" -> { currentExpr += "^2"; exprTv.text = currentExpr }
-                            "x³" -> { currentExpr += "^3"; exprTv.text = currentExpr }
-                            "n!" -> { currentExpr += "fact("; exprTv.text = currentExpr }
-                            "1/x" -> { currentExpr = if (currentExpr.isEmpty()) "1/(" else "1/($currentExpr)"; exprTv.text = currentExpr }
-                            "|x|" -> { currentExpr += "abs("; exprTv.text = currentExpr }
-                            "MC" -> { sciEngine.memory = 0.0; savePersistentData(); updateMemLabel() }
-                            "MR" -> { currentExpr += sciEngine.formatNumber(sciEngine.memory); exprTv.text = currentExpr }
+                            "√" -> {
+                                currentExpr += "sqrt("
+                                exprTv.text = currentExpr
+                            }
+                            "∛" -> {
+                                currentExpr += "cbrt("
+                                exprTv.text = currentExpr
+                            }
+                            "x^y" -> {
+                                currentExpr += "^"
+                                exprTv.text = currentExpr
+                            }
+                            "x²" -> {
+                                currentExpr += "^2"
+                                exprTv.text = currentExpr
+                            }
+                            "x³" -> {
+                                currentExpr += "^3"
+                                exprTv.text = currentExpr
+                            }
+                            "n!" -> {
+                                currentExpr += "fact("
+                                exprTv.text = currentExpr
+                            }
+                            "1/x" -> {
+                                currentExpr = if (currentExpr.isEmpty()) "1/(" else "1/($currentExpr)"
+                                exprTv.text = currentExpr
+                            }
+                            "|x|" -> {
+                                currentExpr += "abs("
+                                exprTv.text = currentExpr
+                            }
+                            "MC" -> {
+                                sciEngine.memory = 0.0
+                                savePersistentData()
+                                updateMemLabel()
+                            }
+                            "MR" -> {
+                                currentExpr += sciEngine.formatNumber(sciEngine.memory)
+                                exprTv.text = currentExpr
+                            }
                             "M+" -> {
-                                resTv.text.toString().toDoubleOrNull()?.let { sciEngine.memory += it; savePersistentData(); updateMemLabel() }
+                                resTv.text.toString().toDoubleOrNull()?.let {
+                                    sciEngine.memory += it
+                                    savePersistentData()
+                                    updateMemLabel()
+                                }
                             }
                             "M-" -> {
-                                resTv.text.toString().toDoubleOrNull()?.let { sciEngine.memory -= it; savePersistentData(); updateMemLabel() }
+                                resTv.text.toString().toDoubleOrNull()?.let {
+                                    sciEngine.memory -= it
+                                    savePersistentData()
+                                    updateMemLabel()
+                                }
                             }
-                            else -> { currentExpr += label; exprTv.text = currentExpr }
+                            else -> {
+                                currentExpr += label
+                                exprTv.text = currentExpr
+                            }
                         }
                     }
                 }
@@ -334,12 +396,21 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Quick Algebra / Statistics / Matrix / Calculus Drawer Card
         val toolSpinner = findViewById<Spinner>(R.id.spinner_adv_tool)
         val toolItems = if (lang == "fa") {
-            listOf("حل معادله درجه دوم (a, b, c)", "آمار (اعداد با کاما)", "ماتریس ۲×۲ (a11, a12, a21, a22)", "مشتق و انتگرال عددی (f(x), x0, a, b)")
+            listOf(
+                "حل معادله درجه دوم (a, b, c)",
+                "آمار (اعداد با کاما)",
+                "ماتریس ۲×۲ (a11, a12, a21, a22)",
+                "مشتق و انتگرال عددی (f(x), x0, a, b)"
+            )
         } else {
-            listOf("Quadratic Eq (a, b, c)", "Statistics (comma-separated)", "2x2 Matrix (a11, a12, a21, a22)", "Calculus Deriv & Integral (f(x), x0, a, b)")
+            listOf(
+                "Quadratic Eq (a, b, c)",
+                "Statistics (comma-separated)",
+                "2x2 Matrix (a11, a12, a21, a22)",
+                "Calculus Deriv & Integral (f(x), x0, a, b)"
+            )
         }
         toolSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, toolItems)
         val advInput = findViewById<EditText>(R.id.et_adv_input)
@@ -347,13 +418,16 @@ class MainActivity : AppCompatActivity() {
 
         toolSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, pos: Int, id: Long) {
-                advInput.setText(when (pos) {
-                    0 -> "1, -5, 6"
-                    1 -> "12, 15, 18, 22, 25"
-                    2 -> "4, 7, 2, 6"
-                    else -> "x^2 + 3*x, 2, 0, 4"
-                })
+                advInput.setText(
+                    when (pos) {
+                        0 -> "1, -5, 6"
+                        1 -> "12, 15, 18, 22, 25"
+                        2 -> "4, 7, 2, 6"
+                        else -> "x^2 + 3*x, 2, 0, 4"
+                    }
+                )
             }
+
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
 
@@ -394,10 +468,13 @@ class MainActivity : AppCompatActivity() {
         val etH = findViewById<EditText>(R.id.et_geom_h)
         val etArea = findViewById<EditText>(R.id.et_geom_area)
         val etVol = findViewById<EditText>(R.id.et_geom_vol)
+        val outTv = findViewById<TextView>(R.id.tv_geom_result)
+
         findViewById<TextView>(R.id.tv_geom_hint).text = Localization.get(lang, "geom_hint")
         findViewById<Button>(R.id.btn_reset_3d).text = Localization.get(lang, "reset_cam")
         findViewById<Button>(R.id.btn_geom_solve).text = Localization.get(lang, "solve_btn")
         findViewById<Button>(R.id.btn_geom_clear).text = Localization.get(lang, "clear_btn")
+
         etR.hint = Localization.get(lang, "geom_hint_r_d")
         etL.hint = Localization.get(lang, "geom_hint_l_a")
         etW.hint = Localization.get(lang, "geom_hint_w_b")
@@ -406,37 +483,56 @@ class MainActivity : AppCompatActivity() {
         etVol.hint = Localization.get(lang, "geom_hint_vol")
 
         val shapes = if (lang == "fa") {
-            listOf("دایره (2D)", "مستطیل (2D)", "مثلث - حاده و منفرجه (2D)", "ذوزنقه متساوی‌الساقین (2D)", "ذوزنقه عمومی (2D)", "کره (3D)", "استوانه (3D)", "مخروط (3D)", "مکعب (3D)", "مکعب مستطیل (3D)")
+            listOf(
+                "دایره (2D)",
+                "مستطیل (2D)",
+                "مثلث - حاده و منفرجه (2D)",
+                "ذوزنقه متساوی‌الساقین (2D)",
+                "ذوزنقه عمومی (2D)",
+                "کره (3D)",
+                "استوانه (3D)",
+                "مخروط (3D)",
+                "مکعب (3D)",
+                "مکعب مستطیل (3D)"
+            )
         } else {
-            listOf("Circle (2D)", "Rectangle (2D)", "Triangle - Acute/Obtuse (2D)", "Isosceles Trapezoid (2D)", "General Trapezoid (2D)", "Sphere (3D)", "Cylinder (3D)", "Cone (3D)", "Cube (3D)", "Rectangular Prism (3D)")
+            listOf(
+                "Circle (2D)",
+                "Rectangle (2D)",
+                "Triangle - Acute/Obtuse (2D)",
+                "Isosceles Trapezoid (2D)",
+                "General Trapezoid (2D)",
+                "Sphere (3D)",
+                "Cylinder (3D)",
+                "Cone (3D)",
+                "Cube (3D)",
+                "Rectangular Prism (3D)"
+            )
         }
         shapeSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, shapes)
-
-        val etR = findViewById<EditText>(R.id.et_geom_r)
-        val etL = findViewById<EditText>(R.id.et_geom_l)
-        val etW = findViewById<EditText>(R.id.et_geom_w)
-        val etH = findViewById<EditText>(R.id.et_geom_h)
-        val etArea = findViewById<EditText>(R.id.et_geom_area)
-        val etVol = findViewById<EditText>(R.id.et_geom_vol)
-        val outTv = findViewById<TextView>(R.id.tv_geom_result)
 
         shapeSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, pos: Int, id: Long) {
                 geomView.shapeIndex = pos
                 geomView.invalidate()
             }
+
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
 
         findViewById<Button>(R.id.btn_reset_3d).setOnClickListener {
             vibrateClick()
-            geomView.yaw = 0.55f; geomView.pitch = 0.38f; geomView.zoom = 1.0f; geomView.invalidate()
+            geomView.yaw = 0.55f
+            geomView.pitch = 0.38f
+            geomView.zoom = 1.0f
+            geomView.invalidate()
         }
 
         findViewById<Button>(R.id.btn_geom_clear).setOnClickListener {
             vibrateClick()
             listOf(etR, etL, etW, etH, etArea, etVol).forEach { it.setText("") }
-            geomView.dims = emptyMap(); geomView.invalidate()
+            geomView.dims = emptyMap()
+            geomView.invalidate()
             outTv.text = ""
         }
 
@@ -451,9 +547,15 @@ class MainActivity : AppCompatActivity() {
             val av = etArea.text.toString().toDoubleOrNull()
             val vv = etVol.text.toString().toDoubleOrNull()
 
-            params["r"] = rv; params["l"] = lv; params["w"] = wv; params["h"] = hv
-            params["a"] = lv; params["b"] = wv; params["c"] = hv
-            params["area"] = av; params["vol"] = vv
+            params["r"] = rv
+            params["l"] = lv
+            params["w"] = wv
+            params["h"] = hv
+            params["a"] = lv
+            params["b"] = wv
+            params["c"] = hv
+            params["area"] = av
+            params["vol"] = vv
 
             try {
                 val sol = GeometryEngine.solve(idx, params, lang)
@@ -471,9 +573,23 @@ class MainActivity : AppCompatActivity() {
     private fun setupCivilSection() {
         val modSpinner = findViewById<Spinner>(R.id.spinner_civil_mod)
         val mods = if (lang == "fa") {
-            listOf("حجم بتن‌ریزی و پرت", "محاسبه وزن و طول میلگرد", "برآورد مصالح (بلوک، کاشی، رنگ)", "خاک‌برداری و خاک‌ریزی", "نقشه‌برداری (مختصات، آزیموت، مساحت زمین)", "تحلیل مقدماتی تیر ساده")
+            listOf(
+                "حجم بتن‌ریزی و پرت",
+                "محاسبه وزن و طول میلگرد",
+                "برآورد مصالح (بلوک، کاشی، رنگ)",
+                "خاک‌برداری و خاک‌ریزی",
+                "نقشه‌برداری (مختصات، آزیموت، مساحت زمین)",
+                "تحلیل مقدماتی تیر ساده"
+            )
         } else {
-            listOf("Concrete Volume & Waste", "Rebar Weight & Length", "Building Materials Takeoff", "Earthwork Excavation & Fill", "Surveying & Parcel Area", "Simply Supported Beam")
+            listOf(
+                "Concrete Volume & Waste",
+                "Rebar Weight & Length",
+                "Building Materials Takeoff",
+                "Earthwork Excavation & Fill",
+                "Surveying & Parcel Area",
+                "Simply Supported Beam"
+            )
         }
         modSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, mods)
 
@@ -489,14 +605,50 @@ class MainActivity : AppCompatActivity() {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, pos: Int, id: Long) {
                 etMulti.visibility = if (pos == 1 || pos == 4) View.VISIBLE else View.GONE
                 when (pos) {
-                    0 -> { et1.hint = "Length L (m)"; et1.setText("4.0"); et2.hint = "Width W (m)"; et2.setText("0.5"); et3.hint = "Height H (m)"; et3.setText("0.5"); et4.hint = "Count"; et4.setText("6"); et5.hint = "Waste %"; et5.setText("5") }
-                    1 -> { et1.hint = "Waste %"; et1.setText("3"); et2.setText("0"); et3.setText("0"); et4.setText("0"); et5.setText("0"); etMulti.setText("16, 12, 8\n14, 6.5, 12\n10, 1.4, 35") }
-                    2 -> { et1.hint = "Wall Length (m)"; et1.setText("6.0"); et2.hint = "Wall Height (m)"; et2.setText("3.0"); et3.hint = "Openings (m²)"; et3.setText("2.4"); et4.hint = "Paint Cov (m²/L)"; et4.setText("10"); et5.hint = "Waste %"; et5.setText("7") }
-                    3 -> { et1.hint = "Area A1 (m²)"; et1.setText("18.5"); et2.hint = "Area A2 (m²)"; et2.setText("24.0"); et3.hint = "Distance (m)"; et3.setText("20.0"); et4.hint = "Swell"; et4.setText("1.25"); et5.hint = "Shrink"; et5.setText("0.90") }
-                    4 -> { et1.hint = "X1 (m)"; et1.setText("100"); et2.hint = "Y1 (m)"; et2.setText("200"); et3.hint = "Z1 (m)"; et3.setText("1250.4"); et4.hint = "X2 (m)"; et4.setText("145"); et5.hint = "Y2 (m)"; et5.setText("260"); etMulti.setText("0, 0\n25, 0\n25, 18\n0, 18") }
-                    5 -> { et1.hint = "Span L (m)"; et1.setText("6.0"); et2.hint = "UDL w (kN/m)"; et2.setText("12.0"); et3.hint = "Point Load P (kN)"; et3.setText("20.0"); et4.hint = "Pos a (m)"; et4.setText("2.5"); et5.hint = "Modulus Z (cm³)"; et5.setText("250") }
+                    0 -> {
+                        et1.hint = "Length L (m)"; et1.setText("4.0")
+                        et2.hint = "Width W (m)"; et2.setText("0.5")
+                        et3.hint = "Height H (m)"; et3.setText("0.5")
+                        et4.hint = "Count"; et4.setText("6")
+                        et5.hint = "Waste %"; et5.setText("5")
+                    }
+                    1 -> {
+                        et1.hint = "Waste %"; et1.setText("3")
+                        et2.setText("0"); et3.setText("0"); et4.setText("0"); et5.setText("0")
+                        etMulti.setText("16, 12, 8\n14, 6.5, 12\n10, 1.4, 35")
+                    }
+                    2 -> {
+                        et1.hint = "Wall Length (m)"; et1.setText("6.0")
+                        et2.hint = "Wall Height (m)"; et2.setText("3.0")
+                        et3.hint = "Openings (m²)"; et3.setText("2.4")
+                        et4.hint = "Paint Cov (m²/L)"; et4.setText("10")
+                        et5.hint = "Waste %"; et5.setText("7")
+                    }
+                    3 -> {
+                        et1.hint = "Area A1 (m²)"; et1.setText("18.5")
+                        et2.hint = "Area A2 (m²)"; et2.setText("24.0")
+                        et3.hint = "Distance (m)"; et3.setText("20.0")
+                        et4.hint = "Swell"; et4.setText("1.25")
+                        et5.hint = "Shrink"; et5.setText("0.90")
+                    }
+                    4 -> {
+                        et1.hint = "X1 (m)"; et1.setText("100")
+                        et2.hint = "Y1 (m)"; et2.setText("200")
+                        et3.hint = "Z1 (m)"; et3.setText("1250.4")
+                        et4.hint = "X2 (m)"; et4.setText("145")
+                        et5.hint = "Y2 (m)"; et5.setText("260")
+                        etMulti.setText("0, 0\n25, 0\n25, 18\n0, 18")
+                    }
+                    5 -> {
+                        et1.hint = "Span L (m)"; et1.setText("6.0")
+                        et2.hint = "UDL w (kN/m)"; et2.setText("12.0")
+                        et3.hint = "Point Load P (kN)"; et3.setText("20.0")
+                        et4.hint = "Pos a (m)"; et4.setText("2.5")
+                        et5.hint = "Modulus Z (cm³)"; et5.setText("250")
+                    }
                 }
             }
+
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
 
@@ -536,7 +688,9 @@ class MainActivity : AppCompatActivity() {
         catSpin.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, cats)
 
         fun updateUnits() {
-            val units = UnitConverterEngine.getUnits(catSpin.selectedItemPosition).map { if (lang == "fa") it.labelFa else it.labelEn }
+            val units = UnitConverterEngine.getUnits(catSpin.selectedItemPosition).map {
+                if (lang == "fa") it.labelFa else it.labelEn
+            }
             fromSpin.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, units)
             toSpin.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, units)
             if (units.size > 1) toSpin.setSelection(1)
@@ -544,9 +698,18 @@ class MainActivity : AppCompatActivity() {
 
         fun runConv() {
             val v = inputEt.text.toString().toDoubleOrNull()
-            if (v == null) { outTv.text = "—"; return }
+            if (v == null) {
+                outTv.text = "—"
+                return
+            }
             try {
-                val res = UnitConverterEngine.convert(catSpin.selectedItemPosition, fromSpin.selectedItemPosition, toSpin.selectedItemPosition, v, lang)
+                val res = UnitConverterEngine.convert(
+                    catSpin.selectedItemPosition,
+                    fromSpin.selectedItemPosition,
+                    toSpin.selectedItemPosition,
+                    v,
+                    lang
+                )
                 val unitLabel = toSpin.selectedItem?.toString() ?: ""
                 outTv.text = "${sciEngine.formatNumber(res)}  $unitLabel"
             } catch (e: Exception) {
@@ -555,11 +718,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         catSpin.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) { updateUnits(); runConv() }
+            override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) {
+                updateUnits()
+                runConv()
+            }
+
             override fun onNothingSelected(p: AdapterView<*>?) {}
         }
         val recalcListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) { runConv() }
+            override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) {
+                runConv()
+            }
+
             override fun onNothingSelected(p: AdapterView<*>?) {}
         }
         fromSpin.onItemSelectedListener = recalcListener
@@ -601,7 +771,10 @@ class MainActivity : AppCompatActivity() {
                 octTv.text = "OCT: 0o${n.toString(8)}"
                 binTv.text = "BIN: 0b${n.toString(2)}"
             } catch (_: Exception) {
-                decTv.text = "DEC: —"; hexTv.text = "HEX: —"; octTv.text = "OCT: —"; binTv.text = "BIN: —"
+                decTv.text = "DEC: —"
+                hexTv.text = "HEX: —"
+                octTv.text = "OCT: —"
+                binTv.text = "BIN: —"
             }
         }
         inputEt.addTextChangedListener(object : TextWatcher {
@@ -698,6 +871,7 @@ class MainActivity : AppCompatActivity() {
                     recreate()
                 }
             }
+
             override fun onNothingSelected(p: AdapterView<*>?) {}
         }
 
@@ -712,6 +886,7 @@ class MainActivity : AppCompatActivity() {
                 precTv.text = "${Localization.get(lang, "prec_label")} $p"
                 savePersistentData()
             }
+
             override fun onStartTrackingTouch(sb: SeekBar?) {}
             override fun onStopTrackingTouch(sb: SeekBar?) {}
         })
@@ -720,9 +895,18 @@ class MainActivity : AppCompatActivity() {
         val cbHap = findViewById<CheckBox>(R.id.cb_haptic).apply { isChecked = hapticEnabled }
         val cbAnim = findViewById<CheckBox>(R.id.cb_anim).apply { isChecked = autoRotate3D }
 
-        cbSci.setOnCheckedChangeListener { _, b -> sciEngine.scientificNotation = b; savePersistentData() }
-        cbHap.setOnCheckedChangeListener { _, b -> hapticEnabled = b; savePersistentData() }
-        cbAnim.setOnCheckedChangeListener { _, b -> autoRotate3D = b; savePersistentData() }
+        cbSci.setOnCheckedChangeListener { _, b ->
+            sciEngine.scientificNotation = b
+            savePersistentData()
+        }
+        cbHap.setOnCheckedChangeListener { _, b ->
+            hapticEnabled = b
+            savePersistentData()
+        }
+        cbAnim.setOnCheckedChangeListener { _, b ->
+            autoRotate3D = b
+            savePersistentData()
+        }
     }
 
     private fun applyCurrentThemeAndLocalization() {
@@ -737,7 +921,6 @@ class MainActivity : AppCompatActivity() {
         angleBtn.text = sciEngine.angleMode
         updateMemLabel()
 
-        // Localize Hamburger Menu Items
         val menu = navView.menu
         menu.findItem(R.id.nav_scientific).title = Localization.get(lang, "nav_scientific")
         menu.findItem(R.id.nav_geometry).title = Localization.get(lang, "nav_geometry")
