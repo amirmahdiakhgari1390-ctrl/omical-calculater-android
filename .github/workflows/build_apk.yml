@@ -30,15 +30,24 @@ jobs:
           restore-keys: |
             gradle-8.7-
 
-      - name: Build Debug APK with Gradle 8.7
+      - name: Build Release APK with Gradle 8.7
+        env:
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
         run: |
-          GRADLE_VER=8.7
-          wget -q https://services.gradle.org/distributions/gradle-${GRADLE_VER}-bin.zip -P /tmp
-          unzip -q /tmp/gradle-${GRADLE_VER}-bin.zip -d /opt
-          /opt/gradle-${GRADLE_VER}/bin/gradle assembleDebug --no-daemon --stacktrace
+          if [ -x "./gradlew" ]; then
+            ./gradlew assembleRelease --no-daemon --stacktrace
+          else
+            GRADLE_VER=8.7
+            wget -q https://services.gradle.org/distributions/gradle-${GRADLE_VER}-bin.zip -P /tmp
+            unzip -q /tmp/gradle-${GRADLE_VER}-bin.zip -d /opt
+            /opt/gradle-${GRADLE_VER}/bin/gradle assembleRelease --no-daemon --stacktrace
+          fi
 
-      - name: Upload APK Artifact
+      - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OmniCalc-Ultra-APK
-          path: app/build/outputs/apk/debug/*.apk
+          name: OmniCalc-Ultra-Release-APK
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
