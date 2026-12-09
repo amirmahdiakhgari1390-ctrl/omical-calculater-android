@@ -1,2 +1,0 @@
--keep class com.omnicalc.ultra.** { *; }
--dontwarn com.omnicalc.ultra.**
