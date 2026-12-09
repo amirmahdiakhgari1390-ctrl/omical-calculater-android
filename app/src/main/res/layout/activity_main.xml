@@ -1,0 +1,749 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawer_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#070B14">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="#0F172A"
+            app:title="OmniCalc Ultra"
+            app:titleTextColor="#38BDF8">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:id="@+id/top_mem_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:text="M: 0"
+                    android:textColor="#7DD3FC"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btn_wipe_mem"
+                    android:layout_width="54dp"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="4dp"
+                    android:backgroundTint="#5C1922"
+                    android:padding="0dp"
+                    android:text="MC"
+                    android:textColor="#FECDD3"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btn_angle_mode"
+                    android:layout_width="60dp"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="4dp"
+                    android:backgroundTint="#173254"
+                    android:padding="0dp"
+                    android:text="DEG"
+                    android:textColor="#38BDF8"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btn_lang_toggle"
+                    android:layout_width="46dp"
+                    android:layout_height="34dp"
+                    android:backgroundTint="#162036"
+                    android:padding="0dp"
+                    android:text="EN"
+                    android:textColor="#F8FAFC"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </androidx.appcompat.widget.Toolbar>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- 1. SCIENTIFIC & ALGEBRA -->
+            <ScrollView
+                android:id="@+id/section_scientific"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#04070D"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <Button
+                            android:id="@+id/btn_copy_sci"
+                            android:layout_width="wrap_content"
+                            android:layout_height="30dp"
+                            android:backgroundTint="#162036"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="0dp"
+                            android:text="📋 کپی پاسخ"
+                            android:textColor="#7DD3FC"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tv_expression"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:textColor="#94A3B8"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/tv_result"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="0"
+                            android:textColor="#F8FAFC"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <GridLayout
+                        android:id="@+id/sci_keypad_grid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:columnCount="8"
+                        android:rowCount="6" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="#0F172A"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <Spinner
+                            android:id="@+id/spinner_adv_tool"
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp" />
+
+                        <EditText
+                            android:id="@+id/et_adv_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:background="#04070D"
+                            android:padding="10dp"
+                            android:textColor="#F8FAFC" />
+
+                        <Button
+                            android:id="@+id/btn_adv_solve"
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_marginTop="8dp"
+                            android:backgroundTint="#0284C7"
+                            android:text="محاسبه دقیق"
+                            android:textColor="#FFFFFF" />
+
+                        <TextView
+                            android:id="@+id/tv_adv_output"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="#04070D"
+                            android:padding="10dp"
+                            android:textColor="#F8FAFC"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- 2. SMART GEOMETRY -->
+            <ScrollView
+                android:id="@+id/section_geometry"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_geom_hint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="#162036"
+                        android:padding="10dp"
+                        android:textColor="#7DD3FC"
+                        android:textSize="12sp" />
+
+                    <Spinner
+                        android:id="@+id/spinner_geom_shape"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="#0F172A" />
+
+                    <com.omnicalc.ultra.InteractiveGeometryView
+                        android:id="@+id/geom_canvas_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:layout_marginTop="8dp" />
+
+                    <Button
+                        android:id="@+id/btn_reset_3d"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginTop="4dp"
+                        android:backgroundTint="#162036"
+                        android:text="بازنشانی زاویه سه‌بعدی"
+                        android:textColor="#7DD3FC"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/et_geom_r"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="#04070D"
+                            android:inputType="numberDecimal"
+                            android:padding="10dp"
+                            android:text="5"
+                            android:textColor="#F8FAFC"
+                            android:textColorHint="#64748B" />
+
+                        <EditText
+                            android:id="@+id/et_geom_l"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:background="#04070D"
+                            android:inputType="numberDecimal"
+                            android:padding="10dp"
+                            android:textColor="#F8FAFC"
+                            android:textColorHint="#64748B" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/et_geom_w"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="#04070D"
+                            android:inputType="numberDecimal"
+                            android:padding="10dp"
+                            android:textColor="#F8FAFC"
+                            android:textColorHint="#64748B" />
+
+                        <EditText
+                            android:id="@+id/et_geom_h"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:background="#04070D"
+                            android:inputType="numberDecimal"
+                            android:padding="10dp"
+                            android:textColor="#F8FAFC"
+                            android:textColorHint="#64748B" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/et_geom_area"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="#04070D"
+                            android:inputType="numberDecimal"
+                            android:padding="10dp"
+                            android:textColor="#F8FAFC"
+                            android:textColorHint="#64748B" />
+
+                        <EditText
+                            android:id="@+id/et_geom_vol"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:background="#04070D"
+                            android:inputType="numberDecimal"
+                            android:padding="10dp"
+                            android:textColor="#F8FAFC"
+                            android:textColorHint="#64748B" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_geom_solve"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="2"
+                            android:backgroundTint="#0284C7"
+                            android:textColor="#FFFFFF" />
+
+                        <Button
+                            android:id="@+id/btn_geom_clear"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#5C1922"
+                            android:textColor="#FECDD3" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_geom_result"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="#04070D"
+                        android:padding="12dp"
+                        android:textColor="#F8FAFC"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- 3. CIVIL & SURVEYING -->
+            <ScrollView
+                android:id="@+id/section_civil"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <Spinner
+                        android:id="@+id/spinner_civil_mod"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="#0F172A" />
+
+                    <EditText
+                        android:id="@+id/et_civil_1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="#04070D"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:padding="10dp"
+                        android:textColor="#F8FAFC"
+                        android:textColorHint="#64748B" />
+
+                    <EditText
+                        android:id="@+id/et_civil_2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="#04070D"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:padding="10dp"
+                        android:textColor="#F8FAFC"
+                        android:textColorHint="#64748B" />
+
+                    <EditText
+                        android:id="@+id/et_civil_3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="#04070D"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:padding="10dp"
+                        android:textColor="#F8FAFC"
+                        android:textColorHint="#64748B" />
+
+                    <EditText
+                        android:id="@+id/et_civil_4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="#04070D"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:padding="10dp"
+                        android:textColor="#F8FAFC"
+                        android:textColorHint="#64748B" />
+
+                    <EditText
+                        android:id="@+id/et_civil_5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="#04070D"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:padding="10dp"
+                        android:textColor="#F8FAFC"
+                        android:textColorHint="#64748B" />
+
+                    <EditText
+                        android:id="@+id/et_civil_multiline"
+                        android:layout_width="match_parent"
+                        android:layout_height="95dp"
+                        android:layout_marginTop="6dp"
+                        android:background="#04070D"
+                        android:gravity="top"
+                        android:inputType="textMultiLine"
+                        android:padding="10dp"
+                        android:textColor="#F8FAFC"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/btn_civil_calc"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="10dp"
+                        android:backgroundTint="#0284C7"
+                        android:text="⚡ محاسبه مهندسی عمران و نقشه‌کشی"
+                        android:textColor="#FFFFFF" />
+
+                    <TextView
+                        android:id="@+id/tv_civil_result"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="#04070D"
+                        android:padding="12dp"
+                        android:textColor="#F8FAFC"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- 4. UNIT CONVERTER -->
+            <LinearLayout
+                android:id="@+id/section_converter"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <Spinner
+                    android:id="@+id/spinner_conv_cat"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="#0F172A" />
+
+                <Spinner
+                    android:id="@+id/spinner_conv_from"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="10dp"
+                    android:background="#0F172A" />
+
+                <Button
+                    android:id="@+id/btn_conv_swap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="#173254"
+                    android:text="⇄ جابجایی واحدها"
+                    android:textColor="#38BDF8" />
+
+                <Spinner
+                    android:id="@+id/spinner_conv_to"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="8dp"
+                    android:background="#0F172A" />
+
+                <EditText
+                    android:id="@+id/et_conv_val"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="#04070D"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:padding="14dp"
+                    android:text="1"
+                    android:textColor="#F8FAFC"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tv_conv_out"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="#04070D"
+                    android:padding="16dp"
+                    android:text="1"
+                    android:textColor="#38BDF8"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 5. PROGRAMMER -->
+            <LinearLayout
+                android:id="@+id/section_programmer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/et_prog_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#04070D"
+                    android:padding="14dp"
+                    android:text="255"
+                    android:textColor="#F8FAFC"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tv_prog_dec"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="#0F172A"
+                    android:padding="14dp"
+                    android:textColor="#F8FAFC"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tv_prog_hex"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="#0F172A"
+                    android:padding="14dp"
+                    android:textColor="#38BDF8"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tv_prog_oct"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="#0F172A"
+                    android:padding="14dp"
+                    android:textColor="#C084FC"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tv_prog_bin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="#0F172A"
+                    android:padding="14dp"
+                    android:textColor="#34D399"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- 6. HISTORY & FAVORITES -->
+            <LinearLayout
+                android:id="@+id/section_history"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/et_hist_search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#04070D"
+                    android:hint="🔍 جست‌وجو در تاریخچه..."
+                    android:padding="12dp"
+                    android:textColor="#F8FAFC"
+                    android:textColorHint="#64748B" />
+
+                <CheckBox
+                    android:id="@+id/cb_fav_only"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="⭐ فقط موارد منتخب (ستاره‌دار)"
+                    android:textColor="#7DD3FC" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_hist_clear"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#5C1922"
+                        android:text="🗑 حذف کل تاریخچه"
+                        android:textColor="#FECDD3" />
+
+                    <Button
+                        android:id="@+id/btn_hist_export"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#0284C7"
+                        android:text="💾 خروجی و اشتراک"
+                        android:textColor="#FFFFFF" />
+                </LinearLayout>
+
+                <ListView
+                    android:id="@+id/lv_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="10dp"
+                    android:background="#0F172A" />
+            </LinearLayout>
+
+            <!-- 7. SETTINGS & THEMES -->
+            <LinearLayout
+                android:id="@+id/section_settings"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="18dp"
+                android:visibility="gone">
+
+                <Spinner
+                    android:id="@+id/spinner_theme"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="#0F172A" />
+
+                <TextView
+                    android:id="@+id/tv_prec_val"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="دقت اعشار: 8"
+                    android:textColor="#F8FAFC"
+                    android:textSize="15sp" />
+
+                <SeekBar
+                    android:id="@+id/seek_precision"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:max="14" />
+
+                <CheckBox
+                    android:id="@+id/cb_sci_not"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="نمایش نماد علمی برای اعداد بسیار بزرگ/کوچک"
+                    android:textColor="#F8FAFC" />
+
+                <CheckBox
+                    android:id="@+id/cb_haptic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="لرزش لمسی هنگام فشردن دکمه‌ها"
+                    android:textColor="#F8FAFC" />
+
+                <CheckBox
+                    android:id="@+id/cb_anim"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="چرخش خودکار مدل‌های سه‌بعدی"
+                    android:textColor="#F8FAFC" />
+            </LinearLayout>
+
+            <!-- 8. ABOUT US -->
+            <ScrollView
+                android:id="@+id/section_about"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="18dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#0F172A"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:id="@+id/tv_about_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#38BDF8"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_about_body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:lineSpacingExtra="6dp"
+                        android:textColor="#F8FAFC"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </ScrollView>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- HAMBURGER NAVIGATION DRAWER -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/nav_view"
+        android:layout_width="285dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="#0F172A"
+        app:headerLayout="@layout/nav_header"
+        app:itemIconTint="#38BDF8"
+        app:itemTextColor="#F8FAFC"
+        app:menu="@menu/drawer_menu" />
+
+</androidx.drawerlayout.widget.DrawerLayout>
